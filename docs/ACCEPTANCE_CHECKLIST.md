@@ -51,4 +51,4 @@ uvicorn api.main:app --port 8000
 | 24 | Health | http://localhost:8000/health → `{"status":"ok","model_loaded":true,...}` |
 | 25 | Docs | http://localhost:8000/docs → interactive page; try **POST /analyze** with `samples/waterguard_sample_ltown2018_shifted_to_2026.csv` → `"n_alerts": 258` |
 
-If anything fails, copy the error text and bring it back to Claude.
+If anything fails, copy the error text and report it to the project author.
