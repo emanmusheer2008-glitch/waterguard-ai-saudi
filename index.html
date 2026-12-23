@@ -233,7 +233,7 @@ footer b{display:block;color:var(--ink2);margin-bottom:6px;font-weight:600}
    <p>Water networks lose water for weeks before anyone notices. WaterGuard reads 119 SCADA signals every five minutes, scores the risk that a severe water-loss period is underway, explains which signals drove each alert, and ranks pressure sensors by where to inspect first.</p>
    <div class="row" style="margin-top:22px">
     <button class="btn" onclick="go('analyze')">Analyze your data →</button>
-    <button class="btn ghost" onclick="go('guide')">What format does it need?</button>
+    <button class="btn ghost" onclick="goSchema()">What format does it need?</button>
    </div>
   </div>
   <div class="bigm">
@@ -558,6 +558,9 @@ function go(k){
  if(k==='analyze'&&LAST) drawUser();
 
 }
+function goSchema(){go('analyze');
+ const d=document.getElementById('schemaBody').closest('details');
+ if(d){d.open=true; setTimeout(()=>d.scrollIntoView({behavior:'smooth',block:'center'}),60)}}
 document.getElementById('tabs').addEventListener('click',e=>{const b=e.target.closest('.tab'); if(b) go(b.dataset.k)});
 window.addEventListener('hashchange',()=>go(location.hash.slice(1)));
 
