@@ -2,13 +2,13 @@
 
 **A Saudi-focused water-loss decision-support research prototype, evaluated on the BattLeDIM L-Town international leakage-detection benchmark.** WaterGuard reads hydraulic SCADA data (pressures, flows, demands, tank level) every 5 minutes, estimates the risk of a severe water-loss period, explains each alert and suggests which pressure sensors to inspect first.
 
-**[Live demo](https://waterguard-ai-produc-qien.bolt.host)** · **[API docs (Swagger)](https://waterguard-ai-saudi-production.up.railway.app/docs)** · **[Repository](https://github.com/emanmusheer2008-glitch/waterguard-ai-saudi)**
+**[Live demo](https://emanmusheer2008-glitch.github.io/waterguard-ai-saudi/)** · **[API docs (Swagger)](https://waterguard-ai-saudi-production.up.railway.app/docs)** · **[Repository](https://github.com/emanmusheer2008-glitch/waterguard-ai-saudi)**
 
 | | |
 |---|---|
 | **Verified test result** | Precision **0.9424** · Recall **0.3817** · F1 **0.5433** · ROC-AUC **0.9501** · PR-AUC **0.8806** (threshold 0.22) |
 | **Model** | Random Forest, 60 engineered hydraulic features, chronological train / validation / held-out test |
-| **Interfaces** | Public React frontend (Bolt) · Streamlit research interface · FastAPI inference API (Railway) |
+| **Interfaces** | Public web frontend (GitHub Pages) · Streamlit research interface · FastAPI inference API (Railway) |
 | **Author** | Eman Musheer |
 
 > **Data disclaimer.** WaterGuard is *motivated* by water loss in Saudi Arabia, but it is *trained and evaluated* on the **BattLeDIM L-Town** benchmark, a simulated international research network. None of the measurements come from Saudi Arabia, any Saudi utility or any Saudi government body.
@@ -52,14 +52,14 @@ SCADA data → validation / cleaning → 60 engineered features → saved impute
 **Deployment:**
 ```mermaid
 flowchart LR
-    FE["Public React frontend<br/>(built with Bolt)"] -- HTTPS --> API["FastAPI backend<br/>api/main.py · Railway"]
+    FE["Public web frontend<br/>(GitHub Pages)"] -- HTTPS --> API["FastAPI backend<br/>api/main.py · Railway"]
     ST["Streamlit research interface<br/>app.py + ui/"] --> SVC
     API --> SVC["Shared WaterGuard service<br/>src/waterguard/service.py"]
     SVC --> ART[("Saved model artifacts<br/>models/ — RF, imputer,<br/>feature order, threshold")]
     API --> OUT[("Verified benchmark outputs<br/>outputs/")]
     ST --> OUT
 ```
-Neither interface contains model logic. Both call the same tested service functions (`read_table`, `validate_input`, `prepare_features`, `run_inference`, `explain_alert`, `generate_inspection_guidance`, `summarize_results`, `evaluate_against_ground_truth`). Training happened once, offline (`src/train_v2.py`); the applications only apply the saved artifacts. The public frontend's source code is hosted on Bolt and is not part of this repository.
+Neither interface contains model logic. Both call the same tested service functions (`read_table`, `validate_input`, `prepare_features`, `run_inference`, `explain_alert`, `generate_inspection_guidance`, `summarize_results`, `evaluate_against_ground_truth`). Training happened once, offline (`src/train_v2.py`); the applications only apply the saved artifacts. The public frontend is served from this repository on GitHub Pages.
 
 ## Analyze SCADA data
 Upload a CSV/XLSX (or four per-group files). WaterGuard then:
@@ -188,7 +188,7 @@ Uploads are processed in memory (100 MB limit), never stored, and errors are ret
 | Data & ML | Python 3.13, pandas, NumPy, scikit-learn (Random Forest), joblib |
 | Research interface | Streamlit, Plotly |
 | API | FastAPI, Uvicorn, python-multipart; deployed on Railway |
-| Public frontend | React, built and hosted with Bolt (separate from this repository) |
+| Public frontend | Served from this repository on GitHub Pages |
 | Quality | pytest (pipeline, service, API and app tests), deterministic training (seed 42) |
 | Safe file parsing | openpyxl with defusedxml, in-memory uploads |
 
@@ -264,7 +264,7 @@ These are known and **not** solved in this version.
 | 8 | **Uncalibrated probabilities**; 5-minute steps are strongly correlated. | Risk scores rank well but are not true probabilities; step-level metrics overstate the effective sample size. |
 | 9 | **Public API hardening.** There is no authentication or rate limiting, CORS allows any origin by default, and large XLSX uploads are slow (~1.5 min for the 92 MB BattLeDIM workbook). | Fine for a research demo; not production-ready. |
 | 10 | **Stateless API.** `/explain` needs the file uploaded again. | Simple and private, but inefficient for large files. |
-| 11 | **Not covered here:** the Bolt frontend source is not in this repository; there is no CI workflow yet; no licence has been chosen for the project's own code. | Repository housekeeping. |
+| 11 | **Not covered here:** there is no CI workflow yet; no licence has been chosen for the project's own code. | Repository housekeeping. |
 
 **Supplementary unseen-year check (not a result).** The official BattLeDIM 2019 workbook was analysed end to end through the upload pipeline and validated as compatible. Against the 2019 labels it scored precision 0.998, recall 0.678 and ROC-AUC 0.972. Because 82% of 2019 counts as "severe" under the 2018-derived threshold, "always alert" would already reach 0.82 precision, so these numbers are **not comparable** with the 2018 benchmark and do not replace it.
 
