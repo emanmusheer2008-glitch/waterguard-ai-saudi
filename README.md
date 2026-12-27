@@ -14,9 +14,14 @@ Tested once on 13 September to 31 December 2018, a period the model had never se
 
 ![Model risk over the test period, with the two severe leak periods in red](docs/screenshots/risk-timeline.png)
 
-| Precision | Recall | F1 | ROC-AUC | PR-AUC |
-|---:|---:|---:|---:|---:|
-| **0.942** | 0.382 | 0.543 | **0.950** | 0.881 |
+Compared with simpler methods on the same period:
+
+| Method | Precision | Recall | F1 | ROC-AUC |
+|---|---:|---:|---:|---:|
+| **WaterGuard (Random Forest)** | **0.942** | 0.382 | **0.543** | **0.950** |
+| Isolation Forest | 0.457 | 0.286 | 0.352 | 0.741 |
+| Always raise an alert | 0.285 | 1.000 | 0.444 | 0.500 |
+| Logistic Regression | 0.214 | 0.007 | 0.013 | 0.220 |
 
 Of 3,643 alerts, 3,433 were right. The model alerted at the very first step of both leaks in the test period, but then went quiet too often: it missed 5,561 of the 8,994 severe five-minute steps. Low recall is its biggest weakness.
 
@@ -32,12 +37,33 @@ The first version caught almost nothing (recall 0.002). It used the month as a f
 
 ![An alert, the signals behind it and the sensors to inspect first](docs/screenshots/alert-detail.png)
 
+## Try it with a file
+
+Open the [live demo](https://emanmusheer2008-glitch.github.io/waterguard-ai-saudi/) and choose **Analyze data**, or send the file to the API. It checks the file, scores every five-minute step and returns the alerts, the reasons and the sensors to inspect.
+
+The file needs one row every five minutes, a `Timestamp` column and the 119 L-Town columns:
+
+| Sensors | Columns | Unit |
+|---|---:|---|
+| Pressure | 33 | m |
+| Demand | 82 | L/h |
+| Flow | 3 | m³/h |
+| Tank level | 1 | m |
+
+A blank template and a ready example are in [`samples/`](samples/README.md). Uploaded files are processed in memory and not stored.
+
 ## Limits
 
 - The test period has only two severe leaks, so the results may not hold for others.
 - It only works on L-Town data. Any other network needs its own labelled history and a new model.
 - "Severe" means total leakage of 40 m³/h or more. That is a threshold chosen for this project, not an official standard.
 - It has not been tested on a real network and must not be used for real operating decisions.
+
+## What I would improve next
+
+1. Keep an alert open through a whole leak instead of judging each five minutes alone. This should help recall.
+2. Test on several periods of the year, not just one.
+3. Find a definition of "severe" that works across years. In the 2019 data, 82% of the steps would already count as severe.
 
 ## Run it
 
@@ -63,6 +89,8 @@ python -m uvicorn api.main:app --port 8000  # API
 | [`api/`](api/) | FastAPI service, described in [`docs/API.md`](docs/API.md) |
 | [`samples/`](samples/README.md) | example file and blank template for uploads |
 | [`DEVELOPMENT_LOG.md`](DEVELOPMENT_LOG.md) | what went wrong and how it was fixed |
+
+**Built with:** Python, pandas, scikit-learn, Streamlit, Plotly, FastAPI and pytest. The API runs on Railway and the website on GitHub Pages.
 
 ## Data credit
 
