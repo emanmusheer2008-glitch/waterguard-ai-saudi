@@ -1,4 +1,4 @@
-# WaterGuard AI Saudi
+# WaterGuard
 
 ![WaterGuard](docs/screenshots/banner.jpg)
 
