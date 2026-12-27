@@ -307,6 +307,7 @@ footer b{display:block;color:var(--ink2);margin-bottom:6px;font-weight:600}
   <div class="row" style="justify-content:space-between;align-items:baseline;margin-bottom:12px">
    <h3 style="font-size:17px">Provide data</h3>
    <span style="font-size:12.5px;color:var(--ink3)">Processed in memory, never stored</span></div>
+  <div class="note" id="needs" style="margin-bottom:14px"><strong>What your sheet needs:</strong> a <code>Timestamp</code> column, one row every 5 minutes (at least 12 rows), and all 119 sensor columns: 33 pressure (<code>P_</code>, m), 82 demand (<code>D_</code>, L/h), 3 flow (<code>F_</code>, m³/h) and 1 tank level (<code>L_</code>, m). Column names must match the L-Town network, so start from the <a href="#analyze" onclick="document.getElementById('dlTemplate').click();return false">blank template</a>, or <a href="#analyze" onclick="goSchema();return false">see every column</a>.</div>
   <div class="seg" id="modeSeg"><button class="on" data-m="one">One file</button><button data-m="grp">Separate files per sensor group</button></div>
 
   <div id="modeOne">
